@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Autos Random</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #5254cc, #120747);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    #car-container {
+      background: rgba(80, 58, 58, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(5, 5, 5, 0.4);
+      max-width: 350px;
+    }
+
+    #car-container img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #fafafa;
+      color: #020931;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0091d4;
+    }
+  </style>
+</head>
+<body>
+  <h1>Galería de Autos</h1>
+  <div id="car-container">
+    <p>Toca el botón para ver un auto</p>
+  </div>
+  <br>
+  <button onclick="getCar()">Mostrar Auto</button>
+
+  <script>
+    async function getCar() {
+      try {
+        // API de ejemplo (podés reemplazar por otra)
+        const response = await fetch("https://api.api-ninjas.com/v1/cars?model=camry", {
+          headers: { "X-Api-Key": "Uw1lwSflh8Mu/aTmKEtrpA==26o7gUaI4S65iQXX" }
+        });
+
+        const data = await response.json();
+        const car = data[0];
+
+        const imgUrl = `https://source.unsplash.com/400x250/?${car.make}%20${car.model}`;
+
+        document.getElementById("car-container").innerHTML = `
+          <img src="${imgUrl}" alt="Imagen de ${car.make} ${car.model}">
+          <h2>${car.make} ${car.model}</h2>
+          <p>Año: ${car.year || "Desconocido"}</p>
+          <p>Tipo: ${car.class || "N/A"}</p>
+        `;
+      } catch (error) {
+        console.error(error);
+        document.getElementById("car-container").innerHTML = "<p>No se pudo cargar el auto.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
